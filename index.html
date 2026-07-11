@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 시편</title>
+</head>
+<body>
+  <p>오늘 읽을 시편으로 이동하고 있습니다.</p>
+
+  <script>
+    const day = Number(
+      new Intl.DateTimeFormat("en-US", {
+        day: "numeric",
+        timeZone: "Asia/Seoul"
+      }).format(new Date())
+    );
+
+    const calculatedChapter = day * 5 - 4;
+    const chapter = Math.min(calculatedChapter, 150);
+
+    const godpiaUrl =
+      "https://www.godpia.com/read/reading.asp" +
+      "?chap=" + chapter +
+      "&sec=1" +
+      "&ver=gae" +
+      "&vol=psa";
+
+    window.location.replace(godpiaUrl);
+  </script>
+</body>
+</html>
